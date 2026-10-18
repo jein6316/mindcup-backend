@@ -28,6 +28,12 @@ spring:
       hibernate:
         format_sql: true
 
+app:
+  auth:
+    allow-mock-google: true
+  cors:
+    allowed-origin-patterns: http://localhost:*,http://127.0.0.1:*
+
 ---
 spring:
   config:
@@ -35,13 +41,13 @@ spring:
       on-profile: dev
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/mindcup?useSSL=false&serverTimezone=Asia/Seoul&allowPublicKeyRetrieval=true
-    username: root
-    password: "1234"
+    url: jdbc:mysql://localhost:3306/mind_cup?useSSL=false&serverTimezone=Asia/Seoul&allowPublicKeyRetrieval=true
+    username: mindcupuser
+    password: mindcuppassword
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
-      ddl-auto: create
+      ddl-auto: update
     defer-datasource-initialization: true
     show-sql: true
 

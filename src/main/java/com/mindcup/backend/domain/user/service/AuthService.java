@@ -40,6 +40,9 @@ public class AuthService {
     @Value("${google.client-id}")
     private String googleClientId;
 
+    @Value("${app.auth.allow-mock-google:false}")
+    private boolean allowMockGoogleLogin;
+
     @Transactional
     public UserResponse signup(SignupRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
@@ -84,6 +87,9 @@ public class AuthService {
 
         // Mock 구글 로그인 처리 (로컬 개발 및 가상기기 검증용)
         if (idTokenString.startsWith("mock_google_id_token")) {
+            if (!allowMockGoogleLogin) {
+                throw new BusinessException(ErrorCode.GOOGLE_LOGIN_FAILED);
+            }
             email = idTokenString.replace("mock_google_id_token_", "") + "@google-mock.com";
             name = "구글테스터_" + email.split("@")[0];
             providerId = "GOOGLE_" + email.hashCode();
