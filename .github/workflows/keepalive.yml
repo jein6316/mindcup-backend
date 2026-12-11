@@ -1,0 +1,15 @@
+# Render 무료 서버(15분 미사용 시 잠듦)와 Supabase 무료 DB(7일 미사용 시 일시정지)를 깨워 둔다.
+# shortcut: GitHub 예약 실행은 수 분씩 지연될 수 있고, 저장소가 60일간 커밋이 없으면 자동 비활성화됨 → 그때는 Actions 탭에서 다시 켜거나 cron-job.org 사용
+name: keep-alive
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health (server + DB)
+        run: curl -fsS --max-time 90 --retry 2 --retry-delay 20 https://mindcup-backend.onrender.com/api/v1/health
