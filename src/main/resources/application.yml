@@ -54,7 +54,8 @@ spring:
 ---
 # JWT 설정
 jwt:
-  secret: c3VwZXItc2VjcmV0LWtleS1taW5kLWN1cC1hcHAteHl6LTEyMzQ1Njc4OTA= # HS256 알고리즘에 충분한 256비트 이상 인코딩 키
+  # 로컬 전용 기본값 (prod는 application-prod.yml의 JWT_SECRET 환경변수 사용)
+  secret: ${JWT_SECRET:bG9jYWwtZGV2LW9ubHktbWluZGN1cC1qd3Qtc2VjcmV0LW5vdC1mb3ItcHJvZA==}
   access-expiration: 3600000 # 1시간 (ms)
   refresh-expiration: 1209600000 # 14일 (ms)
 
